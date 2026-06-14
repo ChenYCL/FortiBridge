@@ -1,0 +1,38 @@
+{
+  "name": "fortibridge-windows",
+  "productName": "FortiBridge",
+  "version": "1.0.0",
+  "description": "FortiBridge for Windows — 多配置 GUI，封装官方 FortiClient SSL VPN 命令行 (forticlientsslvpn_cli.exe)",
+  "main": "src/main.js",
+  "author": "FortiBridge",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis",
+    "dist:mac": "electron-builder --mac dir"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "app.fortibridge.windows",
+    "productName": "FortiBridge",
+    "copyright": "© 2026 FortiBridge",
+    "directories": { "output": "release" },
+    "files": ["src/**/*", "build/**/*"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "FortiBridge"
+    },
+    "mac": { "target": ["dir"], "icon": "build/icon.icns" }
+  }
+}

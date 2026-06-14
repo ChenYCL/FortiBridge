@@ -1,0 +1,29 @@
+# Build artifacts
+.build/
+Vendor/openfortivpn/
+Vendor/openfortivpn-build/
+Vendor/bin/
+build/
+dist/
+DerivedData/
+*.log
+*.dmg
+.DS_Store
+
+# XcodeGen-generated project (source of truth is Project.yml)
+*.xcodeproj/
+
+# Compiled vendored binaries (GPL openfortivpn + OpenSSL) — rebuilt by Scripts/build-openfortivpn.sh
+FortiBridge/Resources/bin/
+
+# Electron (Windows version)
+FortiBridgeWindows/node_modules/
+FortiBridgeWindows/release/
+
+# Dev-tool internal state (ace / Ralph) — not part of the project
+.claude/
+.ralph/
+.state/
+
+# Local app config (may contain personal VPN servers / usernames)
+**/configs.json

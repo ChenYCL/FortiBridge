@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline';" />
+  <title>FortiBridge</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="logo">🦊</span>
+        <span class="name">FortiBridge</span>
+        <button class="add" id="btnAdd" title="新增配置">＋</button>
+      </div>
+      <div class="search"><input id="search" placeholder="搜索配置…" /></div>
+      <ul class="cfg-list" id="cfgList"></ul>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="title-wrap">
+          <h1 id="cfgName">未选择配置</h1>
+          <div id="cfgSub" class="sub"></div>
+        </div>
+        <div class="status" id="statusBadge">未连接</div>
+      </header>
+
+      <section class="controls">
+        <button id="btnConnect" class="btn green">连接</button>
+        <button id="btnDisconnect" class="btn">断开</button>
+        <button id="btnRestart" class="btn">重启</button>
+        <button id="btnEdit" class="btn ghost">编辑</button>
+        <button id="btnSettings" class="btn ghost">⚙ 设置</button>
+      </section>
+
+      <div id="trustBox" class="trust hidden">
+        <div class="trust-head">🛡️ 网关使用自签证书，需要信任后才能连接</div>
+        <div id="trustDigest" class="digest"></div>
+        <button id="btnTrust" class="btn green">🔒 信任此证书并重连</button>
+      </div>
+
+      <div id="errBox" class="err hidden"></div>
+
+      <section class="log-wrap">
+        <div class="log-bar">
+          <span>实时日志</span>
+          <label class="switch"><input type="checkbox" id="autoScroll" checked /> 自动滚动</label>
+          <button class="mini" id="btnClear">清空</button>
+        </div>
+        <pre id="log" class="log"></pre>
+      </section>
+    </main>
+  </div>
+
+  <!-- 配置编辑弹窗 -->
+  <div id="editor" class="modal hidden">
+    <div class="modal-card">
+      <h2 id="editorTitle">配置</h2>
+      <div class="form">
+        <label>名称<input id="f_name" /></label>
+        <label>主机 host<input id="f_host" /></label>
+        <label>端口<input id="f_port" type="number" /></label>
+        <label>用户名<input id="f_username" /></label>
+        <label>密码<input id="f_password" type="password" placeholder="（明文存储于本地配置）" /></label>
+        <label>受信证书指纹 (openfortivpn 用，Windows 后端可留空)<input id="f_trustedCert" /></label>
+        <div class="row">
+          <label class="chk"><input id="f_setRoutes" type="checkbox" checked /> 设置路由</label>
+          <label class="chk"><input id="f_setDns" type="checkbox" checked /> 设置 DNS</label>
+        </div>
+        <label>附加说明<input id="f_note" placeholder="备注（可选）" /></label>
+      </div>
+      <div class="modal-actions">
+        <button class="btn ghost" id="editorCancel">取消</button>
+        <button class="btn green" id="editorSave">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 设置弹窗 -->
+  <div id="settings" class="modal hidden">
+    <div class="modal-card wide">
+      <h2>设置</h2>
+      <div class="tabs">
+        <button class="tab active" data-tab="env">环境与依赖</button>
+        <button class="tab" data-tab="gen">通用</button>
+        <button class="tab" data-tab="about">关于</button>
+      </div>
+
+      <div class="tab-body" data-tab="env">
+        <div class="deps" id="deps"></div>
+      </div>
+
+      <div class="tab-body hidden" data-tab="gen">
+        <label class="chk"><input id="s_autoStart" type="checkbox" /> 开机自启（Windows 登录时启动）</label>
+        <label class="chk"><input id="s_autoConnect" type="checkbox" /> 启动时自动连接上次配置</label>
+        <label class="chk"><input id="s_minimizeToTray" type="checkbox" /> 关闭窗口时最小化到托盘</label>
+        <div class="backend">
+          <span>VPN 后端：</span><code id="backendPath">（未设置）</code>
+          <button class="btn ghost" id="btnPickBackend">选择 forticlientsslvpn_cli.exe…</button>
+        </div>
+      </div>
+
+      <div class="tab-body hidden" data-tab="about">
+        <h3>FortiBridge 🦊</h3>
+        <p>Windows 版 · 封装官方 FortiClient SSL VPN 命令行（forticlientsslvpn_cli.exe）<br/>
+        多配置 · 启停重启 · 实时日志 · 系统托盘 · 开机自启</p>
+        <p class="muted">注意：openfortivpn 不支持 Windows，故 Windows 版使用官方 FortiClient SSLVPN CLI 作为后端。</p>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn green" id="settingsClose">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
